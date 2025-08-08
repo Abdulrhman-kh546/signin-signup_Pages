@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/pages/TournamentPage%20.dart';
+import 'package:frontend/pages/HomePageInApp.dart';
 import 'package:frontend/pages/home_page.dart';
 import 'package:frontend/pages/login_page.dart';
 import 'package:frontend/pages/signup_page.dart';
@@ -16,9 +18,11 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(fontFamily: "Raleway"),
       initialRoute: '/',
       routes: {
-        '/': (context) =>  HomePage(),
+        '/': (context) =>  HomePageInApp(),
         '/login': (context) =>  LoginPage(),
         '/signup': (context) =>  SignupPage(),
+        '/homePageInApp': (context) =>  HomePageInApp(),
+         '/tournament': (context) =>  TournamentPage(),
       },
     );
   }

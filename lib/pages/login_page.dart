@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/pages/HomePageInApp.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -92,7 +93,9 @@ class _LoginPageState extends State<LoginPage> {
                         icon: Icons.lock,
                         hintText: 'Password',
                         obscureText: true,
-                        errorText: _showPasswordError ? _passwordErrorText : null,
+                        errorText: _showPasswordError
+                            ? _passwordErrorText
+                            : null,
                       ),
 
                       SizedBox(height: 8),
@@ -139,7 +142,9 @@ class _LoginPageState extends State<LoginPage> {
                             if (email.isEmpty) {
                               _showEmailError = true;
                               _emailErrorText = "Email is required";
-                            } else if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(email)) {
+                            } else if (!RegExp(
+                              r'^[^@]+@[^@]+\.[^@]+',
+                            ).hasMatch(email)) {
                               _showEmailError = true;
                               _emailErrorText = "Enter a valid email";
                             }
@@ -149,13 +154,13 @@ class _LoginPageState extends State<LoginPage> {
                               _passwordErrorText = "Password is required";
                             } else if (password.length < 6) {
                               _showPasswordError = true;
-                              _passwordErrorText = "Password must be at least 6 characters";
+                              _passwordErrorText =
+                                  "Password must be at least 6 characters";
                             }
 
                             if (!_showEmailError && !_showPasswordError) {
-                              // Proceed with login
-                              print("Email: $email");
-                              print("Password: $password");
+                              Navigator.pushReplacementNamed(context, '/tournament');
+
                             }
                           });
                         },
